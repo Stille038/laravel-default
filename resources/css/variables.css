@@ -1,0 +1,138 @@
+/* Custom CSS Variables */
+:root {
+  /* Color Variables - Blue Palette */
+  --color-primary: #60AFFF;      /* Light Sky Blue */
+  --color-secondary: #3A8DFF;    /* Bright Blue */
+  --color-tertiary: #0066CC;     /* Medium Blue */
+  --color-accent: #004A99;       /* Dark Blue */
+  --color-neutral: #1E2F40;      /* Navy Slate */
+
+  /* Primary Color Variations (Light Sky Blue) */
+  --color-primary-50: #f0f7ff;
+  --color-primary-100: #d6e9ff;
+  --color-primary-200: #add6ff;
+  --color-primary-300: #85c3ff;
+  --color-primary-400: #60AFFF;
+  --color-primary-500: #399cff;
+  --color-primary-600: #1e87e5;
+  --color-primary-700: #156ab3;
+  --color-primary-800: #0f4f80;
+  --color-primary-900: #093455;
+
+  /* Secondary Color Variations (Bright Blue) */
+  --color-secondary-50: #f0f6ff;
+  --color-secondary-100: #d4e4ff;
+  --color-secondary-200: #a9caff;
+  --color-secondary-300: #7eafff;
+  --color-secondary-400: #5395ff;
+  --color-secondary-500: #3A8DFF;
+  --color-secondary-600: #256fd6;
+  --color-secondary-700: #1b57aa;
+  --color-secondary-800: #143f7d;
+  --color-secondary-900: #0e2b55;
+
+  /* Tertiary Color Variations (Medium Blue) */
+  --color-tertiary-50: #eaf4ff;
+  --color-tertiary-100: #c9e2ff;
+  --color-tertiary-200: #99c7ff;
+  --color-tertiary-300: #66aaff;
+  --color-tertiary-400: #338dff;
+  --color-tertiary-500: #0066CC;
+  --color-tertiary-600: #005bb8;
+  --color-tertiary-700: #004899;
+  --color-tertiary-800: #003674;
+  --color-tertiary-900: #00254f;
+
+  /* Dark mode overrides */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-primary: #399cff;     /* Adjusted for dark background */
+      --color-secondary: #256fd6;
+      --color-tertiary: #005bb8;
+    }
+  }
+}
+
+
+/* Custom utility classes using variables */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-600);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-600);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-tertiary {
+  background-color: var(--color-tertiary);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-tertiary:hover {
+  background-color: var(--color-tertiary-600);
+  box-shadow: var(--shadow-md);
+}
+
+.card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  transition: box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Container with custom variables */
+.custom-container {
+  max-width: var(--container-max-width-xl);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+@media (min-width: 640px) {
+  .custom-container {
+    padding: 0 var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .custom-container {
+    padding: 0 var(--spacing-xl);
+  }
+}

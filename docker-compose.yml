@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  app:
+    image: 'webdevops/php-nginx:8.2-alpine'
+    working_dir: /var/www/html
+    ports:
+      - '8000:80'
+    volumes:
+      - '.:/var/www/html'
+    environment:
+      - WEB_DOCUMENT_ROOT=/var/www/html/public
+    networks:
+      - laravel
+    depends_on:
+      - mysql
+
+  mysql:
+    image: 'mysql:8.0'
+    ports:
+      - '3306:3306'
+    environment:
+      MYSQL_DATABASE: laravel_tailwind
+      MYSQL_USER: sail
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: rootpassword
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - laravel
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - '8080:80'
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: sail
+      PMA_PASSWORD: password
+    networks:
+      - laravel
+    depends_on:
+      - mysql
+
+networks:
+  laravel:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
